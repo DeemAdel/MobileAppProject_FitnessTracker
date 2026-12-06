@@ -119,6 +119,63 @@
 
             </LinearLayout>
 
+            <!-- Workout Locations Button -->
+
+            <LinearLayout
+                android:id="@+id/btnMap"
+                android:layout_width="match_parent"
+                android:layout_height="85dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_map_button"
+                android:foreground="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="16dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_map_icon"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_location"
+                    android:contentDescription="Map"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Workout Locations"
+                        android:textColor="#6945CD"
+                        android:textSize="17sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Explore places to exercise"
+                        android:textColor="#9383B0"
+                        android:textSize="12sp"/>
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#7955ED"
+                    android:textSize="30sp"/>
+
+            </LinearLayout>
+
         </LinearLayout>
 
     </ScrollView>

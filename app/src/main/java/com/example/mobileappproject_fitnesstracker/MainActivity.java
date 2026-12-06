@@ -3,6 +3,7 @@ package com.example.mobileappproject_fitnesstracker;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.LinearLayout;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +14,8 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     Button btnWorkout, btnIntake, btnGoal, btnProgress;
+
+    LinearLayout btnMap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +44,9 @@ public class MainActivity extends AppCompatActivity {
         btnGoal = findViewById(R.id.btnGoal);
         btnProgress = findViewById(R.id.btnProgress);
 
+        // Map button
+        btnMap = findViewById(R.id.btnMap);
+
         btnWorkout.setOnClickListener(v -> {
             Intent intent = new Intent(
                     MainActivity.this, WorkoutActivity.class);
@@ -62,6 +68,13 @@ public class MainActivity extends AppCompatActivity {
         btnProgress.setOnClickListener(v -> {
             Intent intent = new Intent(
                     MainActivity.this, ProgressActivity.class);
+            startActivity(intent);
+        });
+
+        // Open Map Activity
+        btnMap.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this, MapActivity.class);
             startActivity(intent);
         });
     }

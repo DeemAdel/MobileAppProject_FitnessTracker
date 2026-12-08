@@ -1,121 +1,169 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F0FF">
+    android:background="#F7F2FA">
 
-    <LinearLayout
+    <!-- Header: same as Daily Goal -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="#6A3FB5"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="16dp">
+        android:background="#7030A0">
 
         <ImageView
             android:id="@+id/btnBack"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:src="@android:drawable/ic_media_previous"
-            android:contentDescription="back"/>
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="4dp"
+            android:padding="12dp"
+            android:contentDescription="Back"
+            android:src="@drawable/ic_back"
+            app:tint="#FFFFFF" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
+            android:layout_gravity="center"
             android:text="Add Workout"
             android:textColor="#FFFFFF"
-            android:textSize="20sp"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center_horizontal"
+            android:src="@drawable/ic_workout"
+            android:contentDescription="workout icon"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Workout Type"
+            android:textColor="#333333"
+            android:textSize="18sp"
             android:textStyle="bold"/>
 
+        <Spinner
+            android:id="@+id/spinnerType"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_spinner_white"
+            android:spinnerMode="dropdown"/>
+
+        <!-- Timer (Handler + Runnable) -->
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="00:00"
+            android:textColor="#7030A0"
+            android:textSize="32sp"
+            android:textStyle="bold"/>
+
+        <!-- Start / Stop buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnStart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="#7030A0"
+                android:text="Start"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"/>
+
+            <Button
+                android:id="@+id/btnStop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#7030A0"
+                android:text="Stop"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Duration (minutes)"
+            android:textColor="#333333"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/etDuration"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="#FFFFFF"
+            android:inputType="number"
+            android:hint="30"
+            android:paddingStart="12dp"
+            android:textColor="#333333"
+            android:textColorHint="#777777"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Date"
+            android:textColor="#333333"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/etDate"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="#FFFFFF"
+            android:drawableStart="@drawable/ic_calendar"
+            android:drawablePadding="12dp"
+            android:drawableTint="#7030A0"
+            android:inputType="none"
+            android:focusable="false"
+            android:hint="Nov 2, 2026"
+            android:paddingStart="12dp"
+            android:textColor="#333333"
+            android:textColorHint="#777777"/>
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="#7030A0"
+            android:drawableStart="@drawable/ic_save"
+            android:drawableTint="#FFFFFF"
+            android:text="Save Workout"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"/>
+
     </LinearLayout>
-
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="20dp">
-
-<ImageView
-    android:layout_width="64dp"
-    android:layout_height="64dp"
-    android:layout_gravity="center_horizontal"
-    android:src="@drawable/ic_workout"
-    android:contentDescription="workout icon"/>
-
-<TextView
-android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="16dp"
-    android:text="Workout Type"
-    android:textStyle="bold"
-    android:textColor="#000000"/>
-
-<Spinner
-android:id="@+id/spinnerType"
-    android:layout_width="match_parent"
-    android:layout_height="48dp"
-    android:layout_marginTop="6dp"
-    android:background="@android:drawable/btn_dropdown"
-    android:spinnerMode="dropdown"/>
-
-<TextView
-android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="16dp"
-    android:text="Duration (minutes)"
-    android:textStyle="bold"
-    android:textColor="#000000"/>
-
-<EditText
-android:id="@+id/etDuration"
-    android:layout_width="match_parent"
-    android:layout_height="48dp"
-    android:layout_marginTop="6dp"
-    android:background="#FFFFFF"
-    android:inputType="number"
-    android:hint="30"
-    android:paddingStart="12dp"
-    android:textColor="#000000"
-    android:textColorHint="#888888"/>
-
-<TextView
-android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="16dp"
-    android:text="Date"
-    android:textStyle="bold"
-    android:textColor="#FFFFFF"/>
-
-<EditText
-android:id="@+id/etDate"
-    android:layout_width="match_parent"
-    android:layout_height="48dp"
-    android:layout_marginTop="6dp"
-    android:background="#FFFFFF"
-    android:drawableStart="@drawable/ic_calendar"
-    android:drawablePadding="12dp"
-    android:drawableTint="#6A3FB5"
-    android:inputType="none"
-    android:focusable="false"
-    android:hint="Nov 2, 2026"
-    android:paddingStart="12dp"
-    android:textColor="#000000"
-    android:textColorHint="#888888"/>
-
-<Button
-android:id="@+id/btnSave"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="32dp"
-    android:backgroundTint="#6A3FB5"
-    android:drawableStart="@drawable/ic_save"
-    android:drawableTint="#FFFFFF"
-    android:text="Save Workout"
-    android:textColor="#FFFFFF"/>
-
-    </LinearLayout>
-    </LinearLayout>
+</LinearLayout>

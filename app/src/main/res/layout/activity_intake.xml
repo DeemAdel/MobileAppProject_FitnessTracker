@@ -1,29 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="#F7F2FA">
 
     <!-- Purple Header -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="#8653DC">
+        android:background="#7030A0">
 
         <!-- Back Button -->
-        <TextView
+        <ImageView
             android:id="@+id/btnBack"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="#FFFFFF"
-            android:textSize="40sp"
-            android:clickable="true"
-            android:focusable="true"
-            android:contentDescription="Back"/>
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="4dp"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            android:contentDescription="Back"
+            app:tint="#FFFFFF"/>
 
         <!-- Page Title -->
         <TextView
@@ -70,7 +71,9 @@
             android:layout_marginTop="8dp"
             android:hint="Enter water intake"
             android:inputType="number"
-            android:textSize="16sp"/>
+            android:textSize="16sp"
+            android:textColor="#333333"
+            android:textColorHint="#777777"/>
 
         <!-- Calories Label -->
         <TextView
@@ -89,7 +92,9 @@
             android:layout_marginTop="8dp"
             android:hint="Enter calories intake"
             android:inputType="number"
-            android:textSize="16sp"/>
+            android:textSize="16sp"
+            android:textColor="#333333"
+            android:textColorHint="#777777"/>
 
         <!-- Save Button -->
         <Button
@@ -101,7 +106,7 @@
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
-            android:backgroundTint="#8653DC"/>
+            android:backgroundTint="#7030A0"/>
 
     </LinearLayout>
 

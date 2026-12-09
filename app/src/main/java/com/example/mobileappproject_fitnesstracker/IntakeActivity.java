@@ -1,18 +1,17 @@
-
 package com.example.mobileappproject_fitnesstracker;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 public class IntakeActivity extends Activity {
 
     EditText etWater, etCalories;
     Button btnSaveIntake;
-    TextView btnBack;
+    ImageView btnBack;
 
     DatabaseHelper db;
 

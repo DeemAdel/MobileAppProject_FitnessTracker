@@ -7,6 +7,7 @@ import android.content.IntentFilter;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
+import android.widget.LinearLayout;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -33,6 +34,8 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
             };
+
+    LinearLayout btnMap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,6 +64,9 @@ public class MainActivity extends AppCompatActivity {
         btnGoal = findViewById(R.id.btnGoal);
         btnProgress = findViewById(R.id.btnProgress);
 
+        // Map button
+        btnMap = findViewById(R.id.btnMap);
+
         btnWorkout.setOnClickListener(v -> {
             Intent intent = new Intent(
                     MainActivity.this, WorkoutActivity.class);
@@ -82,6 +88,13 @@ public class MainActivity extends AppCompatActivity {
         btnProgress.setOnClickListener(v -> {
             Intent intent = new Intent(
                     MainActivity.this, ProgressActivity.class);
+            startActivity(intent);
+        });
+
+        // Open Map Activity
+        btnMap.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this, MapActivity.class);
             startActivity(intent);
         });
     }

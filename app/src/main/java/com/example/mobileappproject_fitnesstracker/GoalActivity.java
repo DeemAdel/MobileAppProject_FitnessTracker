@@ -6,7 +6,9 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 import android.widget.ImageView;
-
+import android.content.SharedPreferences;
+import android.widget.RadioGroup;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class GoalActivity extends AppCompatActivity {
@@ -27,6 +29,7 @@ public class GoalActivity extends AppCompatActivity {
         calorieGoal = findViewById(R.id.etCalorieGoal);
         saveButton = findViewById(R.id.btnSaveGoal);
         backButton = findViewById(R.id.btnBack);
+
         db = new DatabaseHelper(this);
 
         if (db.getWorkoutGoal() > 0) {
@@ -34,7 +37,36 @@ public class GoalActivity extends AppCompatActivity {
             waterGoal.setText(String.valueOf(db.getWaterGoal()));
             calorieGoal.setText(String.valueOf(db.getCalorieGoal()));
         }
+        RadioGroup waterUnitGroup = findViewById(R.id.waterUnitGroup);
+        TextView savedWaterGoal = findViewById(R.id.savedWaterGoal);
 
+        SharedPreferences preferences = getSharedPreferences("GoalSettings", MODE_PRIVATE);
+        String savedUnit = preferences.getString("waterUnit", "ml");
+
+        if (savedUnit.equals("L")) {
+            waterUnitGroup.check(R.id.unitL);
+        } else {
+            waterUnitGroup.check(R.id.unitMl);
+        }
+
+        showSavedWaterGoal(savedWaterGoal, savedUnit);
+
+        waterUnitGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                String unit = "ml";
+
+                if (checkedId == R.id.unitL) {
+                    unit = "L";
+                }
+
+                SharedPreferences.Editor editor = preferences.edit();
+                editor.putString("waterUnit", unit);
+                editor.apply();
+
+                showSavedWaterGoal(savedWaterGoal, unit);
+            }
+        });
         saveButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -70,4 +102,15 @@ public class GoalActivity extends AppCompatActivity {
             }
         });
     }
-}
+
+private void showSavedWaterGoal(TextView text, String unit) {
+    int water = db.getWaterGoal();
+
+    if (water <= 0) {
+        text.setText("No water goal saved");
+    } else if (unit.equals("L")) {
+        text.setText("Saved water goal: " + (water / 1000.0) + " L");
+    } else {
+        text.setText("Saved water goal: " + water + " ml");
+    }
+}}

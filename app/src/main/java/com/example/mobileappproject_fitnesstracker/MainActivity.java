@@ -1,11 +1,16 @@
 package com.example.mobileappproject_fitnesstracker;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -13,6 +18,21 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     Button btnWorkout, btnIntake, btnGoal, btnProgress;
+
+    // Broadcast Receiver for date changes
+    private final BroadcastReceiver dateChangeReceiver =
+            new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    if (Intent.ACTION_DATE_CHANGED.equals(intent.getAction())) {
+                        Toast.makeText(
+                                context,
+                                "New day! Remember to track your fitness progress.",
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                }
+            };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,5 +84,27 @@ public class MainActivity extends AppCompatActivity {
                     MainActivity.this, ProgressActivity.class);
             startActivity(intent);
         });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(Intent.ACTION_DATE_CHANGED);
+
+        ContextCompat.registerReceiver(
+                this,
+                dateChangeReceiver,
+                filter,
+                ContextCompat.RECEIVER_EXPORTED
+        );
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+
+        unregisterReceiver(dateChangeReceiver);
     }
 }

@@ -83,15 +83,27 @@ public class GoalActivity extends AppCompatActivity {
                     ).show();
 
                 } else {
-                    db.saveGoals(Integer.parseInt(exercise),
-                            Integer.parseInt(water),
-                            Integer.parseInt(calories));
+                    try {
+                        db.saveGoals(Integer.parseInt(exercise),
+                                Integer.parseInt(water),
+                                Integer.parseInt(calories));
 
-                    Toast.makeText(
-                            GoalActivity.this,
-                            "Goal information entered successfully",
-                            Toast.LENGTH_SHORT
-                    ).show();
+                        showSavedWaterGoal(savedWaterGoal,
+                                preferences.getString("waterUnit", "ml"));
+
+                        Toast.makeText(
+                                GoalActivity.this,
+                                "Goal information entered successfully",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                    } catch (NumberFormatException e) {
+                        Toast.makeText(
+                                GoalActivity.this,
+                                "Please enter valid numbers",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
                 }
             }
         });

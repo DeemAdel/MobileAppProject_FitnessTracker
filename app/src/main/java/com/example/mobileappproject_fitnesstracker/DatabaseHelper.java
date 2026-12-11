@@ -42,10 +42,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    public static String getToday() {
+    public static String getDateDaysAgo(int daysAgo) {
         Calendar c = Calendar.getInstance();
+        c.add(Calendar.DAY_OF_MONTH, -daysAgo);
         return MONTHS[c.get(Calendar.MONTH)] + " "
                 + c.get(Calendar.DAY_OF_MONTH) + ", " + c.get(Calendar.YEAR);
+    }
+
+    public static String getToday() {
+        return getDateDaysAgo(0);
     }
 
     public void addWorkout(String type, int minutes, String date) {
@@ -77,6 +82,30 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     public int getTodayCalories() {
         return totalForToday("SELECT calories FROM intake WHERE date = '" + getToday() + "'");
+    }
+
+    public int getWeekWorkoutMinutes() {
+        int total = 0;
+        for (int i = 0; i < 7; i++) {
+            total = total + totalForToday("SELECT minutes FROM workouts WHERE date = '" + getDateDaysAgo(i) + "'");
+        }
+        return total;
+    }
+
+    public int getWeekWater() {
+        int total = 0;
+        for (int i = 0; i < 7; i++) {
+            total = total + totalForToday("SELECT water FROM intake WHERE date = '" + getDateDaysAgo(i) + "'");
+        }
+        return total;
+    }
+
+    public int getWeekCalories() {
+        int total = 0;
+        for (int i = 0; i < 7; i++) {
+            total = total + totalForToday("SELECT calories FROM intake WHERE date = '" + getDateDaysAgo(i) + "'");
+        }
+        return total;
     }
 
     public int getWorkoutGoal() {
@@ -112,4 +141,4 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cursor.close();
         return goal;
     }
-}
+}

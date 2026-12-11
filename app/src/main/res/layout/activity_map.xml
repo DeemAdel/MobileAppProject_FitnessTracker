@@ -49,7 +49,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Find a place for your next workout"
+            android:text="Find gyms, parks and walking tracks"
             android:textColor="#777777"
             android:gravity="center"
             android:textSize="14sp"
@@ -60,7 +60,7 @@
             android:id="@+id/etLocation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Search for a location"
+            android:hint="Search for a gyms, parks or walking tracks"
             android:inputType="text"
             android:padding="12dp"
             android:textColor="#333333"
